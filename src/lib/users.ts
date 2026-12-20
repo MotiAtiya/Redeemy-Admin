@@ -1,5 +1,6 @@
 import 'server-only';
 import { adminAuth, adminFirestore } from './firebaseAdmin';
+import type { Platform } from './platform';
 
 const ITEM_COLLECTIONS = ['credits', 'warranties', 'subscriptions', 'occasions', 'documents'] as const;
 export type ItemCollection = (typeof ITEM_COLLECTIONS)[number];
@@ -12,7 +13,7 @@ export interface UserRow {
   createdAt: number | null; // ms epoch
   lastSignInAt: number | null;
   locale: 'he' | 'en' | null;
-  platform: 'ios' | 'android' | null;
+  platform: Platform | null;
   appVersion: string | null;
   family: { id: string; name: string; size: number } | null;
   counts: Record<ItemCollection, number>;
@@ -28,7 +29,7 @@ export interface FamilyDoc {
 }
 
 interface LatestEvent {
-  platform?: 'ios' | 'android';
+  platform?: Platform;
   locale?: 'he' | 'en';
   appVersion?: string;
   timestamp: number;

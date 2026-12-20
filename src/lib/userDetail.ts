@@ -1,5 +1,6 @@
 import 'server-only';
 import { adminAuth, adminFirestore } from './firebaseAdmin';
+import type { Platform } from './platform';
 import type { ItemCategory } from './events';
 import type { AppEvent } from './events';
 
@@ -58,7 +59,7 @@ export interface UserDetail {
   family: UserFamily | null;
   itemsByCategory: Record<ItemCategory, CategoryStats>;
   events: AppEvent[]; // last 50, newest first
-  latestPlatform: 'ios' | 'android' | null;
+  latestPlatform: Platform | null;
   latestLocale: 'he' | 'en' | null;
   latestAppVersion: string | null;
 }
@@ -219,7 +220,7 @@ async function fetchEvents(uid: string, limit: number): Promise<AppEvent[]> {
       itemId: typeof data.itemId === 'string' ? data.itemId : null,
       metadata: (data.metadata as Record<string, unknown> | undefined) ?? null,
       appVersion: typeof data.appVersion === 'string' ? data.appVersion : null,
-      platform: (data.platform as 'ios' | 'android' | undefined) ?? null,
+      platform: (data.platform as Platform | undefined) ?? null,
       locale: (data.locale as 'he' | 'en' | undefined) ?? null,
       timestamp: ts,
     };

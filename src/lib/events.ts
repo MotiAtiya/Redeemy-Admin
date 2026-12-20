@@ -1,5 +1,6 @@
 import 'server-only';
 import { adminFirestore } from './firebaseAdmin';
+import type { Platform } from './platform';
 
 export type EventType =
   | 'sign_in'
@@ -40,7 +41,7 @@ export interface AppEvent {
   itemId: string | null;
   metadata: Record<string, unknown> | null;
   appVersion: string | null;
-  platform: 'ios' | 'android' | null;
+  platform: Platform | null;
   locale: 'he' | 'en' | null;
   timestamp: number; // ms epoch
 }
@@ -56,7 +57,7 @@ function normalizeEvent(id: string, data: Record<string, unknown>): AppEvent {
     itemId: typeof data.itemId === 'string' ? data.itemId : null,
     metadata: (data.metadata as Record<string, unknown> | undefined) ?? null,
     appVersion: typeof data.appVersion === 'string' ? data.appVersion : null,
-    platform: (data.platform as 'ios' | 'android' | undefined) ?? null,
+    platform: (data.platform as Platform | undefined) ?? null,
     locale: (data.locale as 'he' | 'en' | undefined) ?? null,
     timestamp: ts,
   };

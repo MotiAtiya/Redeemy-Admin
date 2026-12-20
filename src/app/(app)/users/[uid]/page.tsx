@@ -3,7 +3,6 @@ import { getTranslations, getLocale } from 'next-intl/server';
 import {
   ArrowLeft,
   ArrowRight,
-  Apple,
   Smartphone,
   Crown,
   Mail,
@@ -19,6 +18,8 @@ import {
   ShieldAlert,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
+import { PLATFORM_ICONS } from '@/components/PlatformIcon';
+import { platformLabel } from '@/lib/platform';
 import { loadUserDetail, type CategoryStats, type UserDetail } from '@/lib/userDetail';
 import { getCostSnapshot } from '@/lib/cost';
 import type { ItemCategory } from '@/lib/events';
@@ -188,9 +189,9 @@ function ProfileHeader({
           value={auth.providers.length > 0 ? auth.providers.join(', ') : '—'}
         />
         <Field
-          icon={latestPlatform === 'ios' ? Apple : Smartphone}
+          icon={latestPlatform ? PLATFORM_ICONS[latestPlatform] ?? Smartphone : Smartphone}
           label={t('platform')}
-          value={latestPlatform ? labelPlatform(latestPlatform) : tUsers('cols.platform') + ' —'}
+          value={latestPlatform ? platformLabel(latestPlatform) : tUsers('cols.platform') + ' —'}
         />
         <Field icon={Globe} label={t('locale')} value={latestLocale ? latestLocale.toUpperCase() : '—'} />
         <Field icon={Tag} label={t('appVersion')} value={latestAppVersion ? `v${latestAppVersion}` : '—'} />
@@ -455,8 +456,4 @@ function formatCurrency(amount: number, currency: string, locale: string): strin
   } catch {
     return `${amount.toFixed(2)} ${currency}`;
   }
-}
-
-function labelPlatform(p: 'ios' | 'android'): string {
-  return p === 'ios' ? 'iOS' : 'Android';
 }

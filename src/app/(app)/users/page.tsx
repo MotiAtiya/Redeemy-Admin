@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { getTranslations, getLocale } from 'next-intl/server';
-import { Apple, Smartphone, Crown } from 'lucide-react';
+import { Crown } from 'lucide-react';
+import { PlatformIcon } from '@/components/PlatformIcon';
 import { loadUsers, type UserRow } from '@/lib/users';
 import UsersSortControl from './UsersSortControl';
 import { SORT_KEYS, DEFAULT_SORT, type SortKey } from './usersSort';
@@ -92,11 +93,7 @@ function UserCard({
             {u.email ?? '—'}
           </p>
         </div>
-        {u.platform === 'ios' ? (
-          <Apple size={16} className="text-text-secondary shrink-0" aria-label="iOS" />
-        ) : u.platform === 'android' ? (
-          <Smartphone size={16} className="text-text-secondary shrink-0" aria-label="Android" />
-        ) : null}
+        {u.platform && <PlatformIcon platform={u.platform} />}
       </header>
 
       <dl className="grid grid-cols-2 gap-x-4 gap-y-1 text-xs mb-3">
@@ -199,10 +196,8 @@ function UsersTable({ users, locale, t }: UsersTableProps) {
               <Td>{relativeTime(u.createdAt, locale)}</Td>
               <Td>{relativeTime(u.lastSignInAt, locale)}</Td>
               <Td>
-                {u.platform === 'ios' ? (
-                  <Apple size={16} className="text-text-secondary" aria-label="iOS" />
-                ) : u.platform === 'android' ? (
-                  <Smartphone size={16} className="text-text-secondary" aria-label="Android" />
+                {u.platform ? (
+                  <PlatformIcon platform={u.platform} />
                 ) : (
                   <span className="text-text-tertiary">—</span>
                 )}
